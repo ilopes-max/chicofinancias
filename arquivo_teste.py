@@ -1,4 +1,4 @@
-from src.database.conexao import Conexao
+from src.model.usuario_model import Usuario
 
-conexao,cursor = Conexao().conectar()
-print(conexao)
+resultado = Usuario().cadastrar("Godofredo","godo123")
+print(resultado)
