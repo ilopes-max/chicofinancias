@@ -11,7 +11,7 @@ class Conexao:
                                           user="root",
                                           password="root",
                                           database="chicofinancias")
-            cursor = conexao.cursor()
+            cursor = conexao.cursor(dictionary=True)
 
             return conexao,cursor
         except ImportError as e:
