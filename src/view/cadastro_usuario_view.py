@@ -1,4 +1,5 @@
 import flet as ft
+from src.model.usuario_model import Usuario
 class CadastroUsuarioView(ft.View):
     def __init__(self, pg:ft.Page):
         super().__init__()
@@ -33,6 +34,7 @@ class CadastroUsuarioView(ft.View):
                       height=40,
                       color="#500088",
                       bgcolor= "#BC90DB",
+                      on_click=self.cadastar
                     )
         botao2 = ft.Button(content="VOLTAR",
                       height=40,
@@ -45,3 +47,7 @@ class CadastroUsuarioView(ft.View):
 
 
         self.controls =[titulo, linha_valor,linha_botao]
+    def cadastar(self):
+        usuario = self.campo_valor1.value
+        senha = self.campo_valor2.value
+        Usuario().cadastrar(usuario,senha)
