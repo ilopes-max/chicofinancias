@@ -19,9 +19,10 @@ class Usuario():
         [senha, login])
         conexao.commit()
         conexao.close()
+        return True
        except BaseException as e:
         print(f"Erro ao inserir:{e}")
-        return True
+        return False
 
     @staticmethod
     def verificar(login:str, senha:str)-> dict:
@@ -31,7 +32,7 @@ class Usuario():
            return {}
         cursor.execute("""
         SELECT id_usuario, login, senha FROM tb_usuarios
-        WHERE usuario = %s
+        WHERE login = %s
         AND senha = %s;
         """,
         [login,senha])
