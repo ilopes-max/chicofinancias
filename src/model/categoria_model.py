@@ -12,14 +12,14 @@ class Categoria:
             print('Erro ao conectar')
             return None
         try:
-            cursor.execute("""INSERT INTO tb_categoria (nome, id_usuario) VALUES(%s,%s) """, [nome_categoria,id_usuario])
+            cursor.execute("""INSERT INTO tb_categorias (nome, id_usuario) VALUES(%s,%s) """, [nome_categoria,id_usuario])
             id_categoria = cursor.lastrowid
 
             conexao.commit()
             conexao.close()
             return id_categoria
-        except:
-            print("erro ao adicionar")
+        except Exception as e:
+            print(f"erro ao adicionar{e}")
             return None
     
     @staticmethod

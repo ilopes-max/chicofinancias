@@ -24,11 +24,21 @@ class CategoriaUsuarioView(ft.View):
         botao_cadastrar = ft.Button(content="Incluir",
                                     bgcolor="#FFEEFA",
                                     color="#7A0047",
+                                    on_click=self.cadastrar_categoria,
                                     width=250)
+        self.lista_categorias = []
+        titulo_lista = ft.Text(value = "Categorias Cadastradas",
+                               size = 15,
+                            font_family="Georgia",
+                             weight=ft.FontWeight.BOLD,
+                            color="#7A0047")
+        coluna_lista_categorias = ft.Column(controls=self.lista_categorias)
         
         self.controls =[titulo,
                         self.campo_nome_categoria,
-                        botao_cadastrar]
+                        botao_cadastrar,
+                        titulo_lista,
+                        coluna_lista_categorias]
     def cadastrar_categoria(self):
         nome_categoria = self.campo_nome_categoria.value
 
@@ -37,3 +47,13 @@ class CategoriaUsuarioView(ft.View):
             self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro efeituado com sucesso!"), bgcolor="#ceffcb"))
         else:
             self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao cadastrar. Entre em contato com o adiministrador"), bgcolor="#ffa0a6"))
+            self.atualizar_lista_categoria()
+    def atualizar_lista_categoria(self):
+        categorias = Categoria().resuperar(self.id_usuario)
+
+        for categoria in categorias:
+            nome_categoria = categoria.get("nome")
+            texto = ft.Text(value=nome_categoria)
+            self.lista_categorias.append(texto)
+        self.page.update()
+    
