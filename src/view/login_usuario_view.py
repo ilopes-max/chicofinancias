@@ -59,7 +59,8 @@ class LoginUsuarioView(ft.View):
         resultado = Usuario().verificar(login,senha)
 
         if resultado:
-            self.page.session.store.set("usuario_logado",resultado.get{"login"})
+            self.page.session.store.set("usuario_logado", resultado.get("login"))
+
             await self.entrar()
         else:
             self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao entrar. Entre em contato com o adiministrador"), bgcolor="#ffacb2"))

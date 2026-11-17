@@ -8,7 +8,8 @@ class PrincipalUsuarioView(ft.View):
         self.route = "/principal"
 
         dados_usuario = pagina.session.store.get("usuario_logado")
-        nome_usuario = dados_usuario.get("login")
+        nome_usuario = pagina.session.store.get("usuario_logado")
+
 
         self.bgcolor ="#FFEEFA"
         self.horizontal_alignment ="center"
