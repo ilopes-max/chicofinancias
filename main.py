@@ -30,7 +30,7 @@ def main(pagina:ft.Page):
 
     barra_navegacao = ft.NavigationBar(destinations=[
                                         ft.NavigationBarDestination(icon=ft.Icons.HOME, label="Principal"),
-                                        ft.NavigationBarDestination(icon=ft.Icons.CATEGORY_ROUNDED, label="Categoria"),
+                                        ft.NavigationBarDestination(icon=ft.Icons.FORMAT_LIST_BULLETED_OUTLINED, label="Categoria"),
                                         ft.NavigationBarDestination(icon=ft.Icons.ADD_SHOPPING_CART, label="Adicionar Despesas"),
                                         ft.NavigationBarDestination(icon=ft.Icons.ATTACH_MONEY, label="Despesas"),
                                         ft.NavigationBarDestination(icon=ft.Icons.FEED_OUTLINED, label="Despesas por Categoria"),
