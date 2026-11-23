@@ -54,6 +54,13 @@ class CategoriaUsuarioView(ft.View):
         for categoria in categorias:
             nome_categoria = categoria.get("nome")
             texto = ft.Text(value=nome_categoria)
+            linha_categoria = ft.Row(controls=[texto,ft.IconButton(icon=ft.Icons.DELETE,key= categoria.get('id_categoria'),on_click=self.excluir_categoria)], alignment = 'Center')
+            self.lista_categorias.append(linha_categoria)
             self.lista_categorias.append(texto)
         self.page.update()
+    
+    def excluir_categoria(botao_que_chamou):
+        id_categoria = botao_que_chamou.control.key
+        Categoria().excluir()
+        self.atualizar_lista_categorias()
     

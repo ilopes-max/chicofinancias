@@ -30,7 +30,7 @@ class Categoria:
             print('erro ao conectar')
             return None
         try:
-            cursor.execute("DELETE FROM tb_categoria where id_categoria = %s", [id_categoria])
+            cursor.execute("DELETE FROM tb_categorias where id_categoria = %s", [id_categoria])
             resultado = cursor.fetchone()
             conexao.close()
             return True
@@ -43,7 +43,7 @@ class Categoria:
     def resuperar(id_usuario:int)->list:
         conexao, cursor = Conexao().conectar()
 
-        cursor.execute("SELECT id_categoria, nome, id_usuario FROM tb_categoria WHERE id_usuario = %s;",[id_usuario])
+        cursor.execute("SELECT id_categoria, nome, id_usuario FROM tb_categorias WHERE id_usuario = %s;",[id_usuario])
         categorias = cursor.fetchall()
         conexao.close()
         return categorias
