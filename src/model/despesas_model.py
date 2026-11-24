@@ -28,7 +28,7 @@ class Despesa:
         conexao, cursor = Conexao().conectar()
 
         cursor.execute("""
-                            SELECT tb_despesas.id_usuario,tb_categorias.nome,tb_despesas.descricao,tb_despesas.valor,tb_despesas.dt_despesa from tb_despesas
+                            SELECT tb_despesas.id_usuario,tb_categorias.nome,tb_despesas.descricao,tb_despesas.valor,tb_despesas.dt_despesa,tb_despesas.id_despesas from tb_despesas
                             inner join tb_categorias on tb_categorias.id_categoria = tb_despesas.id_categoria
                             WHERE tb_despesas.id_usuario = %s
                         """,[id_usuario])
@@ -63,7 +63,7 @@ SELECT id_despesa, id_usuario,valor, dt_despesa, descricao, id_categoria
             print('erro ao conectar')
             return False
         try:
-            cursor.execute("DELETE FROM tb_despesas where id_despesa = %s", [id_despesa])
+            cursor.execute("DELETE FROM tb_despesas where id_despesas = %s", [id_despesa])
             resultado = cursor.fetchone()
             conexao.close()
             return True
