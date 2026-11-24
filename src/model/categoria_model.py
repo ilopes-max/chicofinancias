@@ -40,7 +40,7 @@ class Categoria:
             return False
 
     @staticmethod
-    def resuperar(id_usuario:int)->list:
+    def recuperar(id_usuario:int)->list:
         conexao, cursor = Conexao().conectar()
 
         cursor.execute("SELECT id_categoria, nome, id_usuario FROM tb_categorias WHERE id_usuario = %s;",[id_usuario])
