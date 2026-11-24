@@ -1,6 +1,7 @@
 import flet as ft
 from src.model.despesas_model import Despesa
 from datetime import datetime
+from src.model.categoria_model import Categoria
 class AddDespesaUsuarioView(ft.View):
     def __init__(self,pagina:ft.Page):
         super().__init__()
@@ -10,7 +11,7 @@ class AddDespesaUsuarioView(ft.View):
         self.bgcolor ="#FFEEFA"
         self.horizontal_alignment ="center"
         dados_usuario = pagina.session.store.get("usuario_logado")
-        self.login = dados_usuario.get("login")
+        self.id_usuario = dados_usuario.get("id_usuario")
         
 
 
@@ -55,7 +56,7 @@ class AddDespesaUsuarioView(ft.View):
                                 margin=10,
                                 width=550)
         opcoes_cat = []
-        categorias = Categoria.recuperar(self.login)
+        categorias = Categoria.recuperar(self.id_usuario)
 
 
         for categoria in categorias:
@@ -82,27 +83,23 @@ class AddDespesaUsuarioView(ft.View):
                         self.data,
                         self.categoria,
                         botao_add]
-    def add(self):
+    def add(self, e):  # Adicione o 'e' aqui
         valor_descricao = self.descricao.value
         valor_valor = self.valor.value
         valor_data = self.data.value
         data_convertida = datetime.strptime(valor_data, "%d/%m/%Y").date()
         id_categoria = self.categoria.value
-        login = self.login
 
-
-        resultado = Despesa().incluir(login,id_categoria,valor_descricao, valor_valor, data_convertida )
-
+        # Verifique no seu despesas_model.py se ele espera self.id_usuario ou self.login
+        resultado = Despesa().incluir(self.id_usuario, id_categoria, valor_descricao, valor_valor, data_convertida)
 
         if resultado:
-            self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro efeituado com sucesso!"), bgcolor="#21a517"))
+            self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro efetuado com sucesso!"), bgcolor="#21a517"))
         else:
-            self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao cadastrar. Entre em contato com o adiministrador"), bgcolor="#e0101f"))
-
+            self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao cadastrar. Entre em contato com o administrador"), bgcolor="#e0101f"))
 
         self.descricao.value = ""
         self.valor.value = ""
         self.data.value = ""
-        self.categoria = ""
+        self.categoria.value = None  # Limpa a seleção sem apagar o Dropdown
         self.pagina.update()
-from src.model.categoria_model import Categoria

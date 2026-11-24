@@ -5,23 +5,23 @@ class Despesa:
         pass
 
     @staticmethod
-    def incluir(id_categoria: int, descricao: str, valor: float, data: str)-> int:
+    def incluir(id_usuario: int, id_categoria: int, descricao: str, valor: float, data) -> bool:
         conexao, cursor = Conexao().conectar()
-
         if not conexao:
-            print('Erro ao conectar')
             return False
         try:
-            cursor.execute("""INSERT INTO tb_despesas (
-         id_categoria,
-        dt_despesa,
-        valor, 
-        descricao) VALUES (%s, %s, %s,%s)""", [id_categoria,data,valor,descricao])
-            id_categoria = cursor.lastrowid
+            cursor.execute(
+                """INSERT INTO tb_despesas (id_usuario, id_categoria, descricao, valor, dt_despesa) 
+                VALUES (%s, %s, %s, %s, %s)""",
+                [id_usuario, id_categoria, descricao, valor, data]
+            )
             conexao.commit()
             conexao.close()
-        except Exception as erro:
-            print(f"ERRO AO INSERIR:{erro}")
+            return True
+        except Exception as e:
+            print(f"ERRO AO INSERIR: {e}")
+            conexao.rollback()
+            conexao.close()
             return False
     @staticmethod
     def recuperar_todos(id_usuario:int)->list:
