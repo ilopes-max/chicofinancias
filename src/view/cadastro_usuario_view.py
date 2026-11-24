@@ -60,7 +60,7 @@ class CadastroUsuarioView(ft.View):
 
         if resultado == True:
             #SNAKBAR Mostrando que deu Certo
-            self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro efeituado com sucesso!"), bgcolor="#ceffcb"))
+            self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro efeituado com sucesso!"), bgcolor="#18b810"))
         else:
             self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao cadastrar. Entre em contato com o adiministrador"), bgcolor="#ffa0a6"))
 
