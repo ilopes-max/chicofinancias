@@ -12,7 +12,7 @@ class CategoriaUsuarioView(ft.View):
         self.vertical_alignment = "center"
 
         dados_usuario = pagina.session.store.get("usuario_logado")
-        self.id_usuario = pagina.session.store.get("id_usuario")
+        self.id_usuario =dados_usuario.get("id_usuario")
         titulo = ft.Text(value="Página Categoria",
                         size = 25,
                         font_family="Georgia",
