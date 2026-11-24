@@ -64,7 +64,7 @@ SELECT id_despesa, id_usuario,valor, dt_despesa, descricao, id_categoria
             return False
         try:
             cursor.execute("DELETE FROM tb_despesas where id_despesas = %s", [id_despesa])
-            resultado = cursor.fetchone()
+            resultado = conexao.commit()
             conexao.close()
             return True
         except Exception as e:

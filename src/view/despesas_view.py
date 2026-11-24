@@ -36,11 +36,11 @@ class DespesaUsuarioView(ft.View):
 
 
         tabela_despesas = ft.DataTable(columns=[
-                                                ft.DataColumn(ft.Text(value="Categoria",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD)),
-                                                ft.DataColumn(ft.Text(value="Descrição",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD)),
-                                                ft.DataColumn(ft.Text(value="Valor",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD)),
-                                                ft.DataColumn(ft.Text(value="Data",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD)),
-                                                ft.DataColumn(ft.Text(value="Excluir",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD))],
+                                                ft.DataColumn(ft.Text(value="Categoria",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD,color="#7A0047")),
+                                                ft.DataColumn(ft.Text(value="Descrição",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD,color="#7A0047")),
+                                                ft.DataColumn(ft.Text(value="Valor",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD,color="#7A0047")),
+                                                ft.DataColumn(ft.Text(value="Data",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD,color="#7A0047")),
+                                                ft.DataColumn(ft.Text(value="Excluir",size=20,font_family="Georgia",weight=ft.FontWeight.BOLD,color="#7A0047"))],
                                                 rows=self.lista_despesas)
 
 
@@ -53,6 +53,7 @@ class DespesaUsuarioView(ft.View):
 
     def atualizar_despesas(self):
         despesas = Despesa.recuperar_todos(self.login)
+        self.lista_despesas.clear()
         
         for despesa in despesas:
             linha = ft.DataRow(cells=[
@@ -73,7 +74,7 @@ class DespesaUsuarioView(ft.View):
 
         self.pagina.update()
     def excluir_despesa(self,botao):
+
         id_despesas= botao.control.key
-        print(f"{id_despesas}\n"*100)
-        Despesa().excluir(id_despesas)
+        Despesa.excluir(id_despesas)
         self.atualizar_despesas()
