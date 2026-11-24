@@ -23,20 +23,21 @@ class Categoria:
             return None
     
     @staticmethod
-    def excluir(id_categoria:int) -> bool:
+    def excluir(id_categoria: int) -> bool:
         conexao, cursor = Conexao().conectar()
 
         if not conexao:
-            print('erro ao conectar')
-            return None
+            print('Erro ao conectar')
+            return False
         try:
-            cursor.execute("DELETE FROM tb_categorias where id_categoria = %s", [id_categoria])
-            resultado = cursor.fetchone()
+            cursor.execute("DELETE FROM tb_categorias WHERE id_categoria = %s", [id_categoria])
+            conexao.commit()  # Salva a exclusão no banco
             conexao.close()
             return True
         except Exception as e:
-            print(f"Erro ao excluir{e}")
+            print(f"Erro ao excluir: {e}")
             conexao.rollback()
+            conexao.close()
             return False
 
     @staticmethod
