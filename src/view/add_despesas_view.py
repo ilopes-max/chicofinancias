@@ -61,7 +61,7 @@ class AddDespesaUsuarioView(ft.View):
 
         for categoria in categorias:
             opcao = ft.DropdownOption(key=categoria.get("id_categoria"),
-                                      text= categoria.get("tipo"))
+                                      text= categoria.get("nome"))
 
 
             opcoes_cat.append(opcao)

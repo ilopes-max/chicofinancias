@@ -27,7 +27,11 @@ class Despesa:
     def recuperar_todos(id_usuario:int)->list:
         conexao, cursor = Conexao().conectar()
 
-        cursor.execute("SELECT id_categoria, nome, id_usuario FROM tb_categorias WHERE id_usuario = %s AND id_categoria=%s;",[id_usuario,])
+        cursor.execute("""
+                            SELECT tb_despesas.id_usuario,tb_categorias.nome,tb_despesas.descricao,tb_despesas.valor,tb_despesas.dt_despesa from tb_despesas
+                            inner join tb_categorias on tb_categorias.id_categoria = tb_despesas.id_categoria
+                            WHERE tb_despesas.id_usuario = %s
+                        """,[id_usuario])
         despesa = cursor.fetchall()
         conexao.close()
         return despesa
