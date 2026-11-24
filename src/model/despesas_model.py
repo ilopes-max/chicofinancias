@@ -27,7 +27,11 @@ class Despesa:
     def recuperar_todos(id_usuario:int)->list:
         conexao, cursor = Conexao().conectar()
 
-        cursor.execute("SELECT id_categoria, nome, id_usuario FROM tb_categorias WHERE id_usuario = %s AND id_categoria=%s;",[id_usuario,])
+        cursor.execute("""
+                            SELECT tb_despesas.id_usuario,tb_categorias.nome,tb_despesas.descricao,tb_despesas.valor,tb_despesas.dt_despesa,tb_despesas.id_despesas from tb_despesas
+                            inner join tb_categorias on tb_categorias.id_categoria = tb_despesas.id_categoria
+                            WHERE tb_despesas.id_usuario = %s
+                        """,[id_usuario])
         despesa = cursor.fetchall()
         conexao.close()
         return despesa
@@ -59,8 +63,8 @@ SELECT id_despesa, id_usuario,valor, dt_despesa, descricao, id_categoria
             print('erro ao conectar')
             return False
         try:
-            cursor.execute("DELETE FROM tb_despesas where id_despesa = %s", [id_despesa])
-            resultado = cursor.fetchone()
+            cursor.execute("DELETE FROM tb_despesas where id_despesas = %s", [id_despesa])
+            resultado = conexao.commit()
             conexao.close()
             return True
         except Exception as e:
