@@ -2,12 +2,10 @@ import flet as ft
 from src.view.cadastro_usuario_view import CadastroUsuarioView
 from src.view.login_usuario_view import LoginUsuarioView
 from src.view.principal_usuario_view import PrincipalUsuarioView
+from src.view.add_despesas_view import AddDespesaUsuarioView
 from src.view.despesas_view import DespesaUsuarioView
 from src.view.despesa_categoria_view import DespesaCategoriaUsuarioView
-from src.model.despesas_model import Despesa
 from src.view.categoria_view import CategoriaUsuarioView
-
-
 
 def main(pagina:ft.Page):
 
@@ -65,7 +63,7 @@ def main(pagina:ft.Page):
             pagina.views.append(tela_principal_usuario)
 
         elif pagina.route == "/add_despesas":
-            tela_add_despesas = DespesaUsuarioView(pagina)
+            tela_add_despesas = AddDespesaUsuarioView(pagina)
             tela_add_despesas.navigation_bar = barra_navegacao
             pagina.views.append(tela_add_despesas)
 
@@ -83,11 +81,6 @@ def main(pagina:ft.Page):
             tela_categoria = CategoriaUsuarioView(pagina)
             tela_categoria.navigation_bar = barra_navegacao
             pagina.views.append(tela_categoria)
-
-        elif pagina.route == "/cadastrodespesa":
-            tela_despesas = DespesaUsuarioView(pagina)
-            tela_despesas.navigation_bar = barra_navegacao
-            pagina.views.append()
 
 
         pagina.update()

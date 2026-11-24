@@ -1,11 +1,6 @@
 import flet as ft
+from src.model.despesas_model import Despesa
 from datetime import datetime
-from src.model.categoria_model import Categoria
-from model.despesas_model import Despesa
-from src.model.usuario_model import Usuario
-from model.categoria_model import Categoria
-
-
 class AddDespesaUsuarioView(ft.View):
     def __init__(self,pagina:ft.Page):
         super().__init__()
@@ -14,58 +9,100 @@ class AddDespesaUsuarioView(ft.View):
         self.route = "/add_despesas"
         self.bgcolor ="#FFEEFA"
         self.horizontal_alignment ="center"
-        
-        self.vertical_alignment = "center"
         dados_usuario = pagina.session.store.get("usuario_logado")
-        self.id_usuario = dados_usuario.get("id_usuario")
+        self.login = dados_usuario.get("login")
+        
 
 
-        titulo = ft.Text(value="Página Adicionar Despesas",
-                        size = 25,
+        titulo = ft.Text(value="Adicionar Despesas",
+                        size = 40,
                         font_family="Georgia",
                         weight=ft.FontWeight.BOLD,
                         color="#7A0047")
-        
-        self.campo_descricao = ft.TextField(label="Descrição")
-        self.campo_valor = ft.TextField(label="Valor",
-                                   keyboard_type= ft.KeyboardType.NUMBER)
-        self.campo_data = ft.TextField(label="Data",
-                                  keyboard_type= ft.KeyBoardType.DATATIME)
-        categorias = Categoria().recuperar(self.id_usuario)
-        opcoes=[]
+
+
+        titulo_com_linhas = ft.Row(alignment="center",
+                                           vertical_alignment="center", 
+                                           controls=[ft.Container(expand=True,
+                                                                  height=1.5,
+                                                                  bgcolor="#7A0047"),
+                                                                  ft.Container(content=titulo),
+                                                                  ft.Container(expand=True,
+                                                                               height=1.5,
+                                                                               bgcolor="#7A0047")],
+                                                                               margin=ft.Margin.only(bottom=60))
+
+
+        self.descricao = ft.TextField(label="Descrição",
+                                border_color="#9E6084",
+                                border_width=2.5,
+                                margin=10,
+                                width=550)
+
+
+        self.valor = ft.TextField(label="Valor",
+                                border_color="#9E6084",
+                                border_radius=10,
+                                border_width=2.5,
+                                margin=10,
+                                width=550)
+
+
+        self.data = ft.TextField(label="Data",
+                                border_color="#9E6084",
+                                border_radius=10,
+                                border_width=2.5,
+                                margin=10,
+                                width=550)
+        opcoes_cat = []
+        categorias = Categoria.recuperar(self.login)
+
+
         for categoria in categorias:
-            opcoes.append(ft.DropdownOption(key=categoria.get('id_categoria'),text=categoria,))
-        
-        self.campo_categoria = ft.Dropdown()
-        botao_cadastrar = ft.Button(content="Cadastrar", on_click=self.incluir)
-        self.controls =[titulo, self.campo_descricao, self.campo_valor,self.campo_data,self.campo_categoria, botao_cadastrar]
-    def incluir(self):
-        valor= self.campo_valor.value
-        data= self.campo_data.value
-        descricao= self.campo_descricao.value
-        categoria= self.campo_categoria.value
+            opcao = ft.DropdownOption(key=categoria.get("id_categoria"),
+                                      text= categoria.get("tipo"))
 
 
-        try:
-            data = datetime.strptime(data, "%d/%m/%Y").date()
-        except ValueError:
-            self.pagina.show_dialog(
-                ft.SnackBar(
-                    ft.Text("Data inválida! Digite no formato DD/MM/AAAA"),
-                    bgcolor="#ca000d"
-                )
-            )
-            return
+            opcoes_cat.append(opcao)
+        self.categoria = ft.Dropdown(label="categoria",
+                                border_color="#9E6084",
+                                border_radius=10,
+                                border_width=2.5,
+                                margin=10,
+                                width=550,
+                                options= opcoes_cat)
+        botao_add = ft.Button(content="Adicionar",
+                      color="#7A0047",
+                      bgcolor="#FFEEFA",
+                      width=200,
+                      on_click=self.add)
+        self.controls =[titulo_com_linhas,
+                        self.descricao,
+                        self.valor,
+                        self.data,
+                        self.categoria,
+                        botao_add]
+    def add(self):
+        valor_descricao = self.descricao.value
+        valor_valor = self.valor.value
+        valor_data = self.data.value
+        data_convertida = datetime.strptime(valor_data, "%d/%m/%Y").date()
+        id_categoria = self.categoria.value
+        login = self.login
 
 
-        #enviando para o banco de dados
-        
-        resultado = Despesa().incluir(categoria, valor, data, descricao, self.dados_usuario)
+        resultado = Despesa().incluir(login,id_categoria,valor_descricao, valor_valor, data_convertida )
 
 
-
-
-        if resultado == True:
-            self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro da Despesa efeituado com sucesso!"), bgcolor="#044e00"))
+        if resultado:
+            self.pagina.show_dialog(ft.SnackBar(ft.Text("Cadastro efeituado com sucesso!"), bgcolor="#21a517"))
         else:
-            self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao cadastrar. Entre em contato com o adiministrador"), bgcolor="#ca000d"))
+            self.pagina.show_dialog(ft.SnackBar(ft.Text("Erro ao cadastrar. Entre em contato com o adiministrador"), bgcolor="#e0101f"))
+
+
+        self.descricao.value = ""
+        self.valor.value = ""
+        self.data.value = ""
+        self.categoria = ""
+        self.pagina.update()
+from src.model.categoria_model import Categoria
